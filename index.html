@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Stress Reset Tool</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f6f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .rst-wrap {
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .rst-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .rst-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .rst-logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #1D9E75;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rst-logo-icon i { font-size: 18px; color: #E1F5EE; }
+
+    .rst-logo-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #5F5E5A;
+      letter-spacing: 0.03em;
+    }
+
+    .rst-counter-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #E1F5EE;
+      border: 1px solid #5DCAA5;
+      border-radius: 20px;
+      padding: 5px 13px;
+    }
+
+    .rst-counter-pill i { font-size: 14px; color: #0F6E56; }
+    .rst-counter-num { font-size: 14px; font-weight: 600; color: #085041; }
+    .rst-counter-label { font-size: 12px; color: #0F6E56; }
+
+    .rst-headline {
+      font-size: 26px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .rst-sub {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .rst-cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .rst-cat-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .rst-cat-btn i { font-size: 14px; }
+    .rst-cat-btn:hover { background: #f9fafb; }
+
+    .rst-cat-btn.active { border-width: 2px; font-weight: 600; }
+    .rst-cat-btn.active.c-all      { background: #E6F1FB; border-color: #378ADD; color: #042C53; }
+    .rst-cat-btn.active.c-breathe  { background: #E1F5EE; border-color: #1D9E75; color: #085041; }
+    .rst-cat-btn.active.c-move     { background: #EEEDFE; border-color: #7F77DD; color: #26215C; }
+    .rst-cat-btn.active.c-mindset  { background: #FAEEDA; border-color: #BA7517; color: #412402; }
+    .rst-cat-btn.active.c-connect  { background: #FBEAF0; border-color: #D4537E; color: #4B1528; }
+
+    .rst-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 1.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .rst-breathe-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    @keyframes bExpand { 0%,100%{r:34} 50%{r:56} }
+    @keyframes bMid    { 0%,100%{r:48; opacity:.18} 50%{r:72; opacity:.32} }
+    @keyframes bOuter  { 0%,100%{r:60; opacity:.09} 50%{r:88; opacity:.2} }
+    .bc { animation: bExpand 8s ease-in-out infinite; }
+    .bm { animation: bMid    8s ease-in-out infinite; }
+    .bo { animation: bOuter  8s ease-in-out infinite; }
+
+    .rst-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-breathe { background: #E1F5EE; color: #0F6E56; }
+    .badge-move    { background: #EEEDFE; color: #3C3489; }
+    .badge-mindset { background: #FAEEDA; color: #633806; }
+    .badge-connect { background: #FBEAF0; color: #72243E; }
+
+    .rst-suggestion {
+      font-size: 16px;
+      color: #1a1a1a;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .rst-timer-bar-wrap { margin-bottom: 1rem; }
+
+    .rst-timer-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 5px;
+    }
+
+    .rst-bar-track {
+      height: 5px;
+      background: #f3f4f6;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .rst-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: #1D9E75;
+      transition: width 1s linear;
+    }
+
+    .rst-bar-fill.purple { background: #7F77DD; }
+    .rst-bar-fill.amber  { background: #BA7517; }
+    .rst-bar-fill.pink   { background: #D4537E; }
+
+    .rst-encourage {
+      font-size: 13px;
+      font-weight: 500;
+      color: #085041;
+      background: #E1F5EE;
+      border: 1px solid #5DCAA5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .rst-encourage.show { display: block; }
+
+    .rst-actions { display: flex; gap: 8px; }
+
+    .rst-btn-primary {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 18px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+      background: #1D9E75;
+      color: #fff;
+      font-family: inherit;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .rst-btn-primary:hover { opacity: 0.88; }
+    .rst-btn-primary:active { transform: scale(0.98); }
+
+    .rst-btn-secondary {
+      font-size: 13px;
+      padding: 11px 15px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #6b7280;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .rst-btn-secondary:hover { background: #f9fafb; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-in { animation: fadeSlide 0.4s ease forwards; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 1.5rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="rst-wrap">
+
+  <div class="rst-header">
+    <div class="rst-logo">
+      <div class="rst-logo-icon"><i class="ti ti-leaf"></i></div>
+      <span class="rst-logo-text">Work Stress Reset</span>
+    </div>
+    <div class="rst-counter-pill">
+      <i class="ti ti-check"></i>
+      <span class="rst-counter-num" id="counter-num">0</span>
+      <span class="rst-counter-label">resets today</span>
+    </div>
+  </div>
+
+  <h1 class="rst-headline">Take a breath. Reset.</h1>
+  <p class="rst-sub">Choose a category and start a timed reset whenever you need a pause.</p>
+
+  <div class="rst-cats">
+    <button class="rst-cat-btn active c-all"     data-cat="all"     onclick="setCategory('all', this)"><i class="ti ti-layout-grid"></i> All</button>
+    <button class="rst-cat-btn c-breathe"         data-cat="breathe" onclick="setCategory('breathe', this)"><i class="ti ti-wind"></i> Breathe</button>
+    <button class="rst-cat-btn c-move"            data-cat="move"    onclick="setCategory('move', this)"><i class="ti ti-run"></i> Move</button>
+    <button class="rst-cat-btn c-mindset"         data-cat="mindset" onclick="setCategory('mindset', this)"><i class="ti ti-bulb"></i> Mindset</button>
+    <button class="rst-cat-btn c-connect"         data-cat="connect" onclick="setCategory('connect', this)"><i class="ti ti-heart"></i> Connect</button>
+  </div>
+
+  <div class="rst-card" id="main-card">
+    <div class="rst-breathe-wrap">
+      <svg width="180" height="180" viewBox="0 0 180 180" aria-hidden="true">
+        <circle class="bo" cx="90" cy="90" r="60" fill="#5DCAA5" opacity="0.09"/>
+        <circle class="bm" cx="90" cy="90" r="48" fill="#1D9E75" opacity="0.18"/>
+        <circle class="bc" cx="90" cy="90" r="34" fill="#0F6E56"/>
+        <text x="90" y="94" text-anchor="middle" font-size="12" font-weight="500" fill="#E1F5EE" id="breath-txt" font-family="sans-serif">breathe</text>
+      </svg>
+    </div>
+
+    <div id="badge-wrap">
+      <span class="rst-badge badge-breathe" id="cat-badge"><i class="ti ti-wind" style="font-size:11px"></i> <span id="badge-label">Breathe</span></span>
+    </div>
+
+    <p class="rst-suggestion" id="suggestion-text">Take 4 slow breaths — inhale for 4 counts, hold 4, exhale 4. Watch the circle expand and contract with you.</p>
+
+    <div class="rst-timer-bar-wrap" id="timer-wrap" style="display:none">
+      <div class="rst-timer-label">
+        <span id="timer-status">Reset in progress</span>
+        <span id="timer-countdown">2:00</span>
+      </div>
+      <div class="rst-bar-track">
+        <div class="rst-bar-fill" id="bar-fill" style="width:100%"></div>
+      </div>
+    </div>
+
+    <div class="rst-encourage" id="encourage-box"></div>
+
+    <div class="rst-actions">
+      <button class="rst-btn-primary" id="main-btn" onclick="handleMain()">
+        <i class="ti ti-player-play" style="font-size:14px;vertical-align:-2px;margin-right:5px"></i>Start reset
+      </button>
+      <button class="rst-btn-secondary" onclick="nextSuggestion()" aria-label="Next suggestion">
+        <i class="ti ti-refresh" style="font-size:16px;vertical-align:-2px"></i>
+      </button>
+    </div>
+  </div>
+
+  <footer>Work Stress Reset Tool &mdash; built with HTML, CSS &amp; JavaScript</footer>
+</div>
+
+<script>
+const SUGGESTIONS = {
+  breathe: [
+    { text: "Take 4 slow breaths — inhale for 4 counts, hold 4, exhale 4. Watch the circle expand and contract with you.", duration: 90, encourage: "Your nervous system just got a reset. That took courage to pause." },
+    { text: "Try a long exhale reset: breathe in for 4 counts, then breathe out slowly for 8. Repeat 5 times.", duration: 75, encourage: "Longer exhales activate your calm. You did great." },
+    { text: "Breathe in through your nose for 5 counts, hold for 5, out through your mouth for 5. Feel your shoulders drop.", duration: 90, encourage: "That's box breathing at work. Your body thanks you." }
+  ],
+  move: [
+    { text: "Stand up and do 10 slow shoulder rolls — 5 forward, 5 back. Shake out your hands and wrists.", duration: 60, encourage: "Movement breaks the stress cycle. You just hit the reset button." },
+    { text: "Stretch your arms overhead and hold for 10 seconds, then fold forward and let your head hang heavy for 10.", duration: 60, encourage: "That stretch just released real physical tension. Well done." },
+    { text: "Walk away from your screen, get a glass of water, and take the long way back. Move slowly on purpose.", duration: 120, encourage: "Distance from the screen is distance from the stress. Smart move." }
+  ],
+  mindset: [
+    { text: "Write down the one thing stressing you most right now. Just seeing it on paper makes it feel more manageable.", duration: 90, encourage: "You just externalized the stress. It no longer only lives in your head." },
+    { text: "Name 5 things you can see, 4 you can touch, 3 you can hear. This grounds you in the present moment.", duration: 60, encourage: "That's a grounding technique used by therapists. You just used it too." },
+    { text: "Set a 2-minute timer and give yourself full permission to do absolutely nothing. No task, no phone. Just be.", duration: 120, encourage: "Stillness is productive. You just recharged something important." }
+  ],
+  connect: [
+    { text: "Send one kind message to someone — a quick thank-you, a check-in, a funny thought. A small connection helps.", duration: 90, encourage: "Connection is one of the fastest stress reducers. That message mattered." },
+    { text: "Think of one person you're grateful for today. Take 60 seconds to really picture them and why they matter.", duration: 60, encourage: "Gratitude shifts the brain's focus. You just did that intentionally." },
+    { text: "Tidy one small area near you — a corner of your desk. A tiny, visible win can restart your whole momentum.", duration: 90, encourage: "Small wins compound. You just started a positive chain reaction." }
+  ]
+};
+
+const BADGE_STYLES = {
+  breathe: { cls: 'badge-breathe', icon: 'ti-wind',  label: 'Breathe', bar: '',       color: '#1D9E75' },
+  move:    { cls: 'badge-move',    icon: 'ti-run',   label: 'Move',    bar: 'purple', color: '#7F77DD' },
+  mindset: { cls: 'badge-mindset', icon: 'ti-bulb',  label: 'Mindset', bar: 'amber',  color: '#BA7517' },
+  connect: { cls: 'badge-connect', icon: 'ti-heart', label: 'Connect', bar: 'pink',   color: '#D4537E' }
+};
+
+const breathLabels = ['breathe in','hold','breathe out','hold'];
+const breathTimes  = [4000, 2000, 4000, 2000];
+let breathPhase = 0;
+function cycleBreath() {
+  document.getElementById('breath-txt').textContent = breathLabels[breathPhase];
+  breathPhase = (breathPhase + 1) % 4;
+  setTimeout(cycleBreath, breathTimes[breathPhase]);
+}
+cycleBreath();
+
+let currentCat = 'all';
+let lastIdx = { breathe:-1, move:-1, mindset:-1, connect:-1 };
+let currentSuggestion = null;
+let timerInterval = null;
+let timerRunning = false;
+let counter = 0;
+
+function setCategory(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.rst-cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  stopTimer(false);
+  nextSuggestion();
+}
+
+function pickSuggestion() {
+  const pool = currentCat === 'all' ? ['breathe','move','mindset','connect'] : [currentCat];
+  const cat = pool[Math.floor(Math.random() * pool.length)];
+  const arr = SUGGESTIONS[cat];
+  let idx;
+  do { idx = Math.floor(Math.random() * arr.length); } while (arr.length > 1 && idx === lastIdx[cat]);
+  lastIdx[cat] = idx;
+  return { cat, suggestion: arr[idx] };
+}
+
+function nextSuggestion() {
+  stopTimer(false);
+  const { cat, suggestion } = pickSuggestion();
+  currentSuggestion = { cat, suggestion };
+  const style = BADGE_STYLES[cat];
+
+  const badge = document.getElementById('cat-badge');
+  badge.className = 'rst-badge ' + style.cls;
+  badge.innerHTML = `<i class="ti ${style.icon}" style="font-size:11px"></i> <span>${style.label}</span>`;
+
+  document.getElementById('bar-fill').className = 'rst-bar-fill' + (style.bar ? ' ' + style.bar : '');
+  document.getElementById('suggestion-text').textContent = suggestion.text;
+  document.getElementById('timer-wrap').style.display = 'none';
+  document.getElementById('encourage-box').className = 'rst-encourage';
+  document.getElementById('encourage-box').textContent = '';
+
+  const btn = document.getElementById('main-btn');
+  btn.innerHTML = '<i class="ti ti-player-play" style="font-size:14px;vertical-align:-2px;margin-right:5px"></i>Start reset';
+  btn.style.background = style.color;
+
+  const card = document.getElementById('main-card');
+  card.classList.remove('anim-in');
+  void card.offsetWidth;
+  card.classList.add('anim-in');
+}
+
+function handleMain() {
+  if (timerRunning) { stopTimer(true); return; }
+  startTimer();
+}
+
+function startTimer() {
+  if (!currentSuggestion) return;
+  timerRunning = true;
+  const total = currentSuggestion.suggestion.duration;
+  let remaining = total;
+
+  document.getElementById('timer-wrap').style.display = 'block';
+  document.getElementById('encourage-box').className = 'rst-encourage';
+
+  const btn = document.getElementById('main-btn');
+  btn.innerHTML = '<i class="ti ti-player-pause" style="font-size:14px;vertical-align:-2px;margin-right:5px"></i>Pause';
+
+  updateTimer(remaining, total);
+  timerInterval = setInterval(() => {
+    remaining--;
+    updateTimer(remaining, total);
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      counter++;
+      document.getElementById('counter-num').textContent = counter;
+      const enc = document.getElementById('encourage-box');
+      enc.textContent = currentSuggestion.suggestion.encourage;
+      enc.className = 'rst-encourage show anim-in';
+      document.getElementById('main-btn').innerHTML = '<i class="ti ti-refresh" style="font-size:14px;vertical-align:-2px;margin-right:5px"></i>Next reset';
+      document.getElementById('timer-status').textContent = 'Reset complete';
+    }
+  }, 1000);
+}
+
+function stopTimer(completed) {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  timerRunning = false;
+  if (!completed) {
+    document.getElementById('timer-wrap').style.display = 'none';
+    document.getElementById('encourage-box').className = 'rst-encourage';
+    const style = currentSuggestion ? BADGE_STYLES[currentSuggestion.cat] : { color:'#1D9E75' };
+    const btn = document.getElementById('main-btn');
+    btn.innerHTML = '<i class="ti ti-player-play" style="font-size:14px;vertical-align:-2px;margin-right:5px"></i>Start reset';
+    btn.style.background = style.color;
+  }
+}
+
+function updateTimer(remaining, total) {
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  document.getElementById('timer-countdown').textContent = m + ':' + String(s).padStart(2,'0');
+  document.getElementById('bar-fill').style.width = Math.round((remaining / total) * 100) + '%';
+  document.getElementById('timer-status').textContent = 'Reset in progress';
+}
+
+nextSuggestion();
+</script>
+</body>
+</html>
